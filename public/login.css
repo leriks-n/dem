@@ -1,0 +1,129 @@
+/* Базовый сброс и настройка шрифтов */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    /* Центрируем блок login по вертикали и горизонтали */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #f4f4f9;
+}
+
+/* Блок login */
+.login {
+    background: #fff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 400px;
+}
+
+.login__title {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #333;
+    font-size: 24px;
+}
+
+/* Элементы формы */
+.login__form {
+    display: flex;
+    flex-direction: column;
+}
+
+.login__label {
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #555;
+}
+
+.login__input {
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 16px;
+}
+
+.login__input:focus {
+    outline: none;
+    border-color: #007bff;
+}
+
+/* Блок капчи */
+.login__captcha {
+    margin-bottom: 15px;
+    padding: 15px;
+    background: #f9f9f9;
+    border: 1px dashed #ccc;
+    border-radius: 4px;
+}
+
+.login__captcha-text {
+    text-align: center;
+    margin-bottom: 10px;
+    font-size: 14px;
+    color: #666;
+}
+
+/* Контейнер для кнопок капчи */
+.login__captcha-buttons {
+    display: flex;
+    justify-content: space-around;
+}
+
+/* Кнопки капчи */
+.login__captcha-btn {
+    width: 50px;
+    height: 50px;
+    font-size: 20px;
+    font-weight: bold;
+    background: #e0e0e0;
+    border: 1px solid #bbb;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.login__captcha-btn:hover {
+    background: #d0d0d0;
+}
+
+/* Состояние "нажато/верно" для кнопки капчи */
+.login__captcha-btn--active {
+    background: #28a745;
+    color: white;
+    border-color: #28a745;
+}
+
+/* Сообщение об ошибке */
+.login__error {
+    color: #dc3545;
+    text-align: center;
+    margin-bottom: 15px;
+    min-height: 20px; /* Чтобы форма не прыгала при появлении ошибки */
+    font-size: 14px;
+}
+
+/* Главная кнопка входа */
+.login__button {
+    padding: 12px;
+    background: #007bff;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.login__button:hover {
+    background: #0056b3;
+}

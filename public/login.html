@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Авторизация</title>
+    <!-- Подключаем наши стили -->
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+
+    <!-- Блок login. Контейнер для центрирования формы -->
+    <div class="login">
+        <h1 class="login__title">Вход в систему</h1>
+        
+        <!-- Форма авторизации. id нужен для JS, action не указываем, так как отправляем через fetch -->
+        <form class="login__form" id="loginForm">
+            
+            <!-- Поле Логин -->
+            <label class="login__label" for="loginInput">Логин:</label>
+            <input class="login__input" type="text" id="loginInput" name="login" placeholder="Введите логин" required>
+            
+            <!-- Поле Пароль -->
+            <label class="login__label" for="passwordInput">Пароль:</label>
+            <input class="login__input" type="password" id="passwordInput" name="password" placeholder="Введите пароль" required>
+            
+            <!-- Блок с капчей -->
+            <div class="login__captcha">
+                <p class="login__captcha-text">Нажмите цифры по порядку: 1, 2, 3, 4</p>
+                <!-- Сюда JS динамически вставит 4 кнопки с цифрами -->
+                <div class="login__captcha-buttons" id="captchaButtons"></div>
+            </div>
+
+            <!-- Блок для вывода ошибок (изначально скрыт через CSS) -->
+            <p class="login__error" id="errorMessage"></p>
+
+            <!-- Кнопка отправки -->
+            <button class="login__button" type="submit">Войти</button>
+        </form>
+    </div>
+
+    <!-- Подключаем скрипт -->
+    <script src="login.js"></script>
+</body>
+</html>

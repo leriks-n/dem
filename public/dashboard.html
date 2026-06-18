@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Панель управления</title>
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+
+    <div class="dashboard">
+        <!-- ШАПКА -->
+        <header class="dashboard__header">
+            <h1 class="dashboard__title">Company_Manager</h1>
+            <div class="dashboard__user-info">
+                <span class="dashboard__username" id="currentUsername">Пользователь</span>
+                <button class="dashboard__logout-btn" id="logoutBtn">Выйти</button>
+            </div>
+        </header>
+
+        <main class="dashboard__content">
+            
+            <!-- СЕКЦИЯ ДОБАВЛЕНИЯ ПОЛЬЗОВАТЕЛЯ (Видна только админам) -->
+            <section class="section__add-user" id="addUserSection">
+                <h2 class="section__title">Добавить нового пользователя</h2>
+                <form class="add-user__form" id="addUserForm">
+                    <div class="add-user__group">
+                        <label class="add-user__label" for="newLogin">Логин:</label>
+                        <input class="add-user__input" type="text" id="newLogin" required>
+                    </div>
+                    
+                    <div class="add-user__group">
+                        <label class="add-user__label" for="newPassword">Пароль:</label>
+                        <input class="add-user__input" type="text" id="newPassword" required>
+                    </div>
+
+                    <!-- Тумблер для выбора роли -->
+                    <div class="add-user__group add-user__group--toggle">
+                        <span class="add-user__label">Роль:</span>
+                        <label class="toggle">
+                            <input type="checkbox" id="newRoleToggle">
+                            <span class="toggle__slider"></span>
+                        </label>
+                        <span class="toggle__text" id="roleText">Пользователь (User)</span>
+                    </div>
+
+                    <button class="add-user__btn" type="submit">Добавить</button>
+                </form>
+                <p class="add-user__message" id="addUserMessage"></p>
+            </section>
+
+            <!-- СЕКЦИЯ С ТАБЛИЦЕЙ ПОЛЬЗОВАТЕЛЕЙ -->
+            <section class="section__users">
+                <h2 class="section__title">Список пользователей</h2>
+                <div class="users-table__wrapper">
+                    <table class="users-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Логин</th>
+                                <th>Пароль</th>
+                                <th>Роль</th>
+                                <th>Попытки</th>
+                                <th>Действия</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersTableBody">
+                            <!-- Сюда JS динамически вставит строки -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="section__api-test">
+                <h2 class="section__title">Тестирование API (Модуль 6)</h2>
+                
+                <div class="api-test__controls">
+                    <button class="api-test__btn" id="fetchApiBtn">Получить данные</button>
+                    <button class="api-test__btn api-test__btn--validate" id="validateApiBtn" disabled>Отправить результат теста</button>
+                </div>
+
+                <div class="api-test__result">
+                    <p class="api-test__label">Полученное ФИО:</p>
+                    <p class="api-test__value" id="apiValue">-</p>
+                    
+                    <p class="api-test__label">Результат валидации:</p>
+                    <p class="api-test__status" id="apiStatus">Ожидание...</p>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>

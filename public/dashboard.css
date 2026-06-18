@@ -1,0 +1,135 @@
+/* Базовые стили */
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+body { background-color: #f4f4f9; color: #333; }
+
+/* Блок dashboard */
+.dashboard { max-width: 1000px; margin: 0 auto; padding: 20px; }
+
+/* Шапка */
+.dashboard__header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 30px; padding-bottom: 15px; border-bottom: 2px solid #ddd;
+}
+.dashboard__title { font-size: 24px; color: #007bff; }
+.dashboard__user-info { display: flex; align-items: center; gap: 15px; }
+.dashboard__username { font-weight: bold; }
+.dashboard__logout-btn {
+    padding: 8px 16px; background: #dc3545; color: white; 
+    border: none; border-radius: 4px; cursor: pointer;
+}
+.dashboard__logout-btn:hover { background: #c82333; }
+
+/* Секции */
+.section__add-user, .section__users {
+    background: #fff; padding: 20px; border-radius: 8px; 
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05); margin-bottom: 20px;
+}
+.section__title { margin-bottom: 15px; font-size: 20px; color: #555; }
+
+/* Форма добавления */
+.add-user__form { display: flex; flex-wrap: wrap; gap: 15px; align-items: flex-end; }
+.add-user__group { display: flex; flex-direction: column; gap: 5px; }
+.add-user__group--toggle { flex-direction: row; align-items: center; gap: 10px; }
+.add-user__label { font-size: 14px; font-weight: bold; color: #666; }
+.add-user__input {
+    padding: 8px; border: 1px solid #ccc; border-radius: 4px; font-size: 14px; width: 180px;
+}
+.add-user__btn {
+    padding: 8px 20px; background: #28a745; color: white; 
+    border: none; border-radius: 4px; cursor: pointer; font-size: 14px; height: 36px;
+}
+.add-user__btn:hover { background: #218838; }
+.add-user__message { margin-top: 10px; font-size: 14px; min-height: 20px; }
+
+/* CSS Тумблер (Toggle Switch) */
+.toggle { position: relative; display: inline-block; width: 50px; height: 26px; }
+.toggle input { opacity: 0; width: 0; height: 0; }
+.toggle__slider {
+    position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0;
+    background-color: #ccc; transition: .4s; border-radius: 26px;
+}
+.toggle__slider:before {
+    position: absolute; content: ""; height: 20px; width: 20px; left: 3px; bottom: 3px;
+    background-color: white; transition: .4s; border-radius: 50%;
+}
+input:checked + .toggle__slider { background-color: #007bff; }
+input:checked + .toggle__slider:before { transform: translateX(24px); }
+.toggle__text { font-size: 14px; color: #666; }
+
+/* Таблица пользователей */
+.users-table__wrapper { overflow-x: auto; }
+.users-table { width: 100%; border-collapse: collapse; }
+.users-table th, .users-table td {
+    padding: 12px; text-align: left; border-bottom: 1px solid #eee;
+}
+.users-table th { background: #f8f9fa; font-weight: bold; color: #555; }
+.users-table tr:hover { background: #f1f1f1; }
+
+/* Кнопка сброса блокировки в таблице */
+.users-table__reset-btn {
+    padding: 5px 10px; background: #ffc107; color: #333; 
+    border: none; border-radius: 4px; cursor: pointer; font-size: 12px;
+}
+.users-table__reset-btn:hover { background: #e0a800; }
+.users-table__reset-btn:disabled { background: #eee; cursor: not-allowed; }
+
+/* Стили для секции API */
+.section__api-test {
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    margin-bottom: 20px;
+}
+
+.api-test__controls {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.api-test__btn {
+    padding: 8px 16px;
+    background: #007bff;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.api-test__btn:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+}
+
+.api-test__btn--validate {
+    background: #28a745;
+}
+
+.api-test__btn--validate:disabled {
+    background: #ccc;
+}
+
+.api-test__result {
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 4px;
+}
+
+.api-test__label {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 5px;
+}
+
+.api-test__value {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.api-test__status {
+    font-size: 16px;
+    font-weight: bold;
+}
